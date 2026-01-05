@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Siswa - SMK TKJ</title>
+    <style>
+        /* CSS untuk tampilan seperti website umum */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #333;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #007bff;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table th, table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        table th {
+            background-color: #f8f9fa;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Website Absensi Siswa</h1>
+        <p>SELAMAT DATANG DI SISTEM ABSENSI UNTUK SISWA YADIKA 3 </p>
+    </header>
+    <nav>
+        <a href="#home">Beranda</a>
+        <a href="#absensi">Absensi</a>
+        <a href="#laporan">Laporan</a>
+    </nav>
+    <div class="container" id="home">
+        <h2>Form Absensi Siswa</h2>
+        <form id="absensiForm">
+            <label for="nama">Nama Siswa:</label>
+            <input type="text" id="nama" required>
+            
+            <label for="tanggal">Tanggal:</label>
+            <input type="date" id="tanggal" required>
+            
+            <label for="status">Status Absensi:</label>
+            <select id="status" required>
+                <option value="">Pilih Status</option>
+                <option value="Hadir">Hadir</option>
+                <option value="Sakit">Sakit</option>
+                <option value="Izin">Izin</option>
+                <option value="Alpha">Alpha</option>
+            </select>
+            
+            <button type="submit">Tambah Absensi</button>
+        </form>
+        
+        <h2>Daftar Absensi</h2>
+        <table id="absensiTable">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data absensi akan ditambahkan di sini -->
+            </tbody>
+        </table>
+    </div>
+    <footer>
+        <p>&copy; 2026 Website Absensi Siswa - Dibuat untuk SMK TKJ</p>
+    </footer>
+
+    <script>
+        // JavaScript untuk logika absensi
+        const form = document.getElementById('absensiForm');
+        const tableBody = document.querySelector('#absensiTable tbody');
+        
+        // Fungsi untuk memuat data dari localStorage
+        function loadAbsensi() {
+            const absensi = JSON.parse(localStorage.getItem('absensi')) || [];
+            absensi.forEach(item => {
+                addRowToTable(item.nama, item.tanggal, item.status);
+            });
+        }
+        
+        // Fungsi untuk menambah baris ke tabel
+        function addRowToTable(nama, tanggal, status) {
+            const row = tableBody.insertRow();
+            row.insertCell(0).textContent = nama;
+            row.insertCell(1).textContent = tanggal;
+            row.insertCell(2).textContent = status;
+        }
+        
+        // Event listener untuk form submit
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const status = document.getElementById('status').value;
+            
+            // Tambah ke tabel
+            addRowToTable(nama, tanggal, status);
+            
+            // Simpan ke localStorage
+            const absensi = JSON.parse(localStorage.getItem('absensi')) || [];
+            absensi.push({ nama, tanggal, status });
+            localStorage.setItem('absensi', JSON.stringify(absensi));
+            
+            // Reset form
+            form.reset();
+        });
+        
+        // Muat data saat halaman dimuat
+        window.addEventListener('load', loadAbsensi);
+    </script>
+</body>
+</html>
